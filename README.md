@@ -72,11 +72,11 @@ stellar contract build
 cargo test
 ```
 
-Honest note on tests: `contracts/restitution-receipts/src/test.rs` is currently empty, so `cargo test` proves compilation, not behavior. Behavior proof for this submission is the testnet deposit and release transactions above.
+Honest note on tests: there is no `test.rs` test suite in this repo, so `cargo test` proves compilation, not behavior. Behavior proof for this submission is the testnet deposit and release transactions above.
 
 ## Video
 
-60 second demo: `demo-60s.mp4`. Script and shot list: `VIDEO.md`. Title frame: `frame0.png`.
+60 second demo file: `demo-60s.mp4`. Script and shot list: `VIDEO.md`. No YouTube or Vimeo link is claimed in this README. Video is optional for this hackathon.
 
 ## Repo layout
 
@@ -87,7 +87,6 @@ public/index.html               one page demo and simulation
 media-generation-logo-pro-0-5fd73bd3-9566-421c-b3d4-87167b388250.webp                logo
 demo-60s.mp4                    60 second demo video
 VIDEO.md                        video script
-frame0.png ... frame4.png       video frames
 ```
 
 ## Honest scope and known limits
@@ -107,3 +106,27 @@ frame0.png ... frame4.png       video frames
 ## Repo
 
 `ezduzit501/restitution-receipts`
+
+## Organizer checklist
+
+- Public repo with full source: this repo. Contract source is in `contracts/restitution-receipts/src/lib.rs`, front end source is `public/index.html`, and proof data is in `contract.json`.
+- Who it is for: people paying court or restitution balances in small amounts, victims or court accounts receiving release, and anyone who later needs public proof of totals paid.
+- How it works: see "How it works" above.
+- Stellar proof: contract `CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS` on Stellar testnet. Upload, deploy, deposit, and release transaction hashes are in the table above and in `contract.json`.
+- Live link: no public live demo link is claimed for this repo. Run the one-page front end locally with the command below. The front end is a labeled simulation, it sends nothing and connects no wallet.
+- Video: `demo-60s.mp4` is in this repo and `VIDEO.md` is the script. No YouTube or Vimeo link is claimed in this README. Video is optional for this hackathon.
+- Unfinished or mocked: testnet only, no real money, front end simulation is mocked, refund is in contract code and simulation but no refund transaction is claimed, admin is trusted, and no court, agency, facility, newsroom, or mainnet integration is claimed. See "Honest scope and known limits" above.
+
+## How to run
+
+Environment variables: none required. No secrets are needed to read the code, run the front end, or verify the testnet proof.
+
+```bash
+# Front end demo, from the repo root
+python3 -m http.server --directory public 8000
+# open http://localhost:8000
+
+# Contract build and compile check
+stellar contract build
+cargo test
+```
