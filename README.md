@@ -94,6 +94,9 @@ npm start
 npm ci --prefix scripts && node scripts/deploy-and-seed.mjs
 ```
 
+**Deploy from GitHub, no local setup:** open this repo's **Actions** tab, pick **Deploy to testnet**, press **Run workflow**. It runs `scripts/deploy-and-seed.mjs` on GitHub's machines with fresh throwaway testnet accounts and commits `deployments/testnet.json` and `web/deployment.json` back to `main`.
+
+
 The deploy script makes fresh throwaway testnet accounts, funds them with friendbot, uploads `artifacts/restitution_ledger.wasm`, deploys it, and seeds a fictional story that reaches every state:
 
 | Fictional case | What happens | Ends in |
