@@ -1,0 +1,13 @@
+{
+  "label": "v1 proof (earlier version). Made on 2026-12-29 by the earlier v1 code: a generic 48-line escrow (deposit, release, refund) that is no longer in this repo's main contract. It is NOT the restitution-ledger contract.",
+  "v1SourceCommit": "108bec2c5f238c70440eac9a3ecd084e85e0d2ff",
+  "v1SourcePath": "contracts/restitution-receipts/src/lib.rs",
+  "slug": "restitution-receipts",
+  "contractId": "CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS",
+  "uploadTx": "54f4b15d1d49b426a5c4eb5fbdd62a0e7099ce0cdf240401c12e8091b52349a9",
+  "deployTx": "bb1b7478adee16b656efb4e76c069d290b74bbccc9204c63634b97633f5fa417",
+  "network": "Stellar testnet",
+  "depositTx": "2202f28b25783db0819322b05f8c1800a7ad9465693856d08335f2c261fd6666",
+  "releaseTx": "34a2a93f035c558930fd2055f96687b99547dbef1bbc33a0c01060828dd3ea60",
+  "receipts": 1
+}

@@ -1,0 +1,17 @@
+[package]
+name = "restitution-ledger"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "Court fine and restitution payments split on chain, with a receipt for every payment and a paid-in-full certificate"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
