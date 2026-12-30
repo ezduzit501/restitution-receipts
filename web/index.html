@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restitution Receipts: pay the court, keep the proof</title>
+  <meta name="description" content="Court fine and restitution payments that split straight to the victim and the court on Stellar, with a receipt for every payment and a paid-in-full certificate. Testnet demo. Not an official court site.">
+  <meta name="theme-color" content="#f4eedd">
+  <link rel="icon" href="logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ledger">Skip to the ledger</a>
+
+  <div class="notice-strip" role="note">
+    Not an official court site. Not legal advice. Demo data is fictional. Testnet only, no real money.
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <img class="logo" src="logo.webp" alt="" width="72" height="72">
+      <div>
+        <p class="eyebrow">Restitution Receipts</p>
+        <h1>Pay the court. <em>Keep the proof.</em></h1>
+        <p class="pitch">Each installment splits on Stellar, straight to the victim and the court, in one call. Every payment gets a numbered receipt. The last one turns into a paid-in-full certificate anyone can check by contract ID.</p>
+      </div>
+    </div>
+    <div class="wrap chainline">
+      <span id="mode-badge" class="badge">Loading</span>
+      <span class="chain-item">Contract <span id="contract-link" class="mono">pending deploy</span></span>
+      <span class="chain-item">Token <span class="mono">native XLM (SAC)</span></span>
+    </div>
+  </header>
+
+  <div id="mode-banner" class="banner" role="status" hidden></div>
+
+  <main class="wrap">
+    <section class="how" aria-labelledby="how-h">
+      <h2 id="how-h" class="section-h">How it works</h2>
+      <ol class="steps">
+        <li><span class="step-n">1</span><h3>A clerk opens the case</h3><p>A registered clerk office records a hash of the docket reference (never the number itself), who owes, who is owed, the total and the victim's share.</p></li>
+        <li><span class="step-n">2</span><h3>Anyone pays, the split is instant</h3><p>The payer, or family paying for them, sends any amount up to the balance. The contract sends the victim share and the court share in the same call. It holds nothing.</p></li>
+        <li><span class="step-n">3</span><h3>Every payment is a receipt</h3><p>Numbered, timestamped, with the split and the balance left. No shoebox of paper. No asking the clerk for a payment history years later.</p></li>
+        <li><span class="step-n">4</span><h3>Paid in full is provable</h3><p>When the balance hits zero, a certificate appears. A sealing petition or an employer can check it against the contract ID.</p></li>
+      </ol>
+    </section>
+
+    <section id="ledger" class="ledger" aria-labelledby="ledger-h">
+      <div class="section-bar">
+        <h2 id="ledger-h" class="section-h">Case ledger</h2>
+        <button id="refresh-btn" class="link-btn" type="button">Refresh</button>
+      </div>
+      <div id="case-tabs" class="case-tabs" role="tablist" aria-label="Cases"></div>
+      <div id="case-panel" class="case-panel" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section id="sim-tools" class="sim-tools" aria-labelledby="sim-h" hidden>
+      <h2 id="sim-h" class="section-h">Try it <span class="tag">simulation</span></h2>
+      <p class="lede">These forms run the same rules as the contract, in your browser only. Nothing is sent anywhere.</p>
+      <div class="tool-grid">
+        <form id="pay-form" class="tool" novalidate>
+          <h3>Make a payment</h3>
+          <label>Case <select id="pay-case"></select></label>
+          <label>Amount (XLM) <input id="pay-amount" inputmode="decimal" autocomplete="off" placeholder="25"></label>
+          <fieldset>
+            <legend>Who signs</legend>
+            <label class="radio"><input type="radio" name="pay-as" value="payer" checked> The payer</label>
+            <label class="radio"><input type="radio" name="pay-as" value="family"> A family member, paying for them</label>
+            <label class="radio"><input type="radio" name="pay-as" value="stranger"> Someone using the payer's account without their signature</label>
+          </fieldset>
+          <button class="btn" type="submit">Pay</button>
+          <p class="tool-out" id="pay-out" role="status"></p>
+        </form>
+
+        <form id="clerk-form" class="tool" novalidate>
+          <h3>Clerk actions</h3>
+          <label>Case <select id="clerk-case"></select></label>
+          <label>New total (XLM) <input id="clerk-total" inputmode="decimal" autocomplete="off" placeholder="250"></label>
+          <label>Reason, kept off chain <input id="clerk-reason" autocomplete="off" placeholder="Amended order, fictional"></label>
+          <div class="btn-row">
+            <button class="btn" type="submit" data-action="amend">Amend total</button>
+            <button class="btn btn-quiet" type="submit" data-action="waive">Waive remainder</button>
+          </div>
+          <p class="hint">Only the hash of the reason goes on chain. A total can never drop below what was already paid.</p>
+          <p class="tool-out" id="clerk-out" role="status"></p>
+        </form>
+
+        <form id="open-form" class="tool" novalidate>
+          <h3>Open a case</h3>
+          <label>Docket reference (fictional) <input id="open-docket" autocomplete="off" placeholder="EXAMPLE-CO-CR-2026-0001"></label>
+          <label>Total owed (XLM) <input id="open-total" inputmode="decimal" autocomplete="off" placeholder="150"></label>
+          <label>Victim share (%) <input id="open-share" inputmode="decimal" autocomplete="off" placeholder="60"></label>
+          <button class="btn" type="submit">Open case</button>
+          <p class="hint">The page hashes the docket with the demo salt. Only the hash would go on chain.</p>
+          <p class="tool-out" id="open-out" role="status"></p>
+        </form>
+      </div>
+      <button id="reset-btn" class="link-btn" type="button">Reset the fictional demo</button>
+    </section>
+
+    <section class="verify" aria-labelledby="verify-h">
+      <h2 id="verify-h" class="section-h">Check a certificate</h2>
+      <p class="lede">A verifier who has the docket reference and the salt the clerk gave the payer hashes them together and looks the hash up. The docket number never touches the chain.</p>
+      <form id="verify-form" class="verify-form" novalidate>
+        <label class="wide">Docket reference
+          <input id="verify-docket" autocomplete="off" spellcheck="false" placeholder="EXAMPLE-CO-CR-2024-0117">
+        </label>
+        <label class="wide">Salt
+          <input id="verify-salt" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="wide form-foot">
+          <button class="btn" type="submit">Check</button>
+          <span class="hint">Try the fictional dockets:
+            <button type="button" class="chip" data-docket="EXAMPLE-CO-CR-2024-0117">A</button>
+            <button type="button" class="chip" data-docket="EXAMPLE-CO-CR-2025-0342">B</button>
+            <button type="button" class="chip" data-docket="EXAMPLE-MUNI-2023-0089">C</button>
+          </span>
+        </div>
+      </form>
+      <div id="verify-out" aria-live="polite"></div>
+    </section>
+
+    <section id="chain-record" class="chain-record" aria-labelledby="record-h">
+      <h2 id="record-h" class="section-h">On-chain record</h2>
+      <div id="record-body"></div>
+    </section>
+
+    <section class="scope" aria-labelledby="scope-h">
+      <h2 id="scope-h" class="section-h">Honest scope</h2>
+      <ul>
+        <li>This is a hackathon build on Stellar testnet. It is not used by any court, clerk or agency.</li>
+        <li>Every person, case and docket on this page is fictional.</li>
+        <li>The contract records what was paid and where it went. It does not decide what anyone owes. Courts do.</li>
+        <li>A docket hash can be guessed if the docket format is known, which is why each case should use a salt that only the payer and clerk hold.</li>
+        <li>Read only. This page connects no wallet and signs nothing.</li>
+        <li>Not legal advice.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Built by James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.</p>
+      <p>Not an official court site. Not legal advice. Fictional demo data. Testnet only. MIT licensed.</p>
+    </div>
+  </footer>
+
+  <noscript><p class="banner">This page needs JavaScript to show the ledger.</p></noscript>
+</body>
+</html>
