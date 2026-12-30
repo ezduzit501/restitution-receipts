@@ -1,0 +1,25 @@
+name: Deploy to testnet
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the wasm that will be deployed
+        run: sha256sum -c artifacts/SHA256SUMS
+      - run: npm ci --prefix scripts
+      - name: Deploy and seed the fictional demo
+        run: node scripts/deploy-and-seed.mjs
+      - name: Commit the public deployment record
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deployments/testnet.json web/deployment.json
+          git commit -m "Record testnet deployment of restitution-ledger"
+          git push

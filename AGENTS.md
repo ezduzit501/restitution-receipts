@@ -1,31 +1,38 @@
 # AGENTS.md: Restitution Receipts
 
-For judges and coding agents verifying this Stellar Hacks: Full Orbit submission.
+For judges and coding agents checking this Stellar Hacks: Full Orbit entry.
 
-## How to run
-
-```bash
-python3 -m http.server --directory public 8000
-# open http://localhost:8000
-```
-
-Contract compile check:
+## Commands
 
 ```bash
-stellar contract build
-cargo test
+cargo test                                               # 29 contract tests
+npm test                                                 # 12 simulation tests (node --test)
+npm start                                                # web page at http://localhost:4173
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs   # deploy your own copy to testnet
 ```
 
-Environment variables: none required. Do not add secrets, seed phrases, or private keys to this repo or to any command you run from it. Testnet only, no real money.
+Checks CI also runs:
 
-## Stellar proof
+```bash
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+sha256sum -c artifacts/SHA256SUMS
+node --check web/app.js && node --check web/sim.js && node --check scripts/deploy-and-seed.mjs
+```
 
-Stellar testnet contract `CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS`. Upload, deploy, deposit, and release transaction hashes are in README.md and `contract.json`.
+Build the wasm (soroban-sdk 30 needs the Stellar CLI v30+):
 
-## Honest limits
+```bash
+stellar contract build --package restitution-ledger
+```
 
-Testnet proof of concept. Front end is a labeled simulation, sends nothing, connects no wallet. No refund transaction is claimed. Admin is trusted. No court, agency, facility, newsroom, or mainnet integration is claimed. There is no test.rs behavior suite in this repo.
+Environment variables: none required. Never add secrets, seed phrases or private keys.
 
-## Video
+## Proof status
 
-Demo videos are optional for this hackathon. No YouTube or Vimeo link is claimed in this repo unless the README lists one. Any `demo-60s.mp4` file in the repo root is a local demo file, not a hosted video link.
+- `restitution-ledger` contract: pending deploy. No contract ID or transaction is claimed for it yet.
+- Earlier v1 proof, made by the earlier v1 code (a generic escrow): `proofs/v1-2026-12-29.json`, contract `CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS`.
+
+## Limits
+
+Testnet only. Fictional demo data. Read-only page, no wallet. Not used by any court. Not an official court site. Not legal advice.
