@@ -8,6 +8,14 @@ A Soroban contract (`restitution-ledger`) for court fines and restitution paid i
 
 Not an official court site. Not legal advice. All demo data is fictional. Testnet only.
 
+## Judge quickstart (3 minutes)
+
+1. **Read the honest status first:** the `restitution-ledger` contract in this repo is **pending deploy** to testnet. No contract ID or transaction hash is claimed for it yet. The labeled v1 proof under "Testnet proof" below was made by the earlier v1 escrow code, not by this contract.
+2. **Tests, no keys:** `cargo test` runs 29 contract tests, including a run against the committed wasm. `npm test` runs 12 tests for the simulation logic the web page uses.
+3. **Dashboard:** `npm start`, then open http://localhost:4173. Until a deploy runs, the page shows the fictional story in labeled simulation mode and moves no money.
+4. **Deploy your own copy:** `npm ci --prefix scripts && node scripts/deploy-and-seed.mjs`, or use this repo's **Actions** tab, **Deploy to testnet**, **Run workflow**. The script writes the contract ID and every transaction hash to `deployments/testnet.json`.
+5. **Proof today:** committed release wasm with SHA-256 in "Building the wasm" below, plus the labeled v1 testnet proof. Do not judge the v1 contract as this contract.
+
 ## Who it is for
 
 - **People paying restitution, fines and court costs** over months or years, who later need to prove every payment and the final "paid in full", for example in a record-sealing petition.
