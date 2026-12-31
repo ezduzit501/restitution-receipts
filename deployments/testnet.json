@@ -1,0 +1,143 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "sorobanSdk": "30.1.0",
+  "contractId": "CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4",
+  "wasmFile": "artifacts/restitution_ledger.wasm",
+  "wasmSha256": "3b8c67e82c391e1737eb5d7a744bcc30f0948b0ec2ab9ee074af2bf3d51c0d51",
+  "paymentToken": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "deployedAt": "2026-12-31T14:49:39.383Z",
+  "note": "Every account, case and docket here is fictional demo data on testnet. No real money.",
+  "demoAccounts": {
+    "admin": "GDE4IXV35HNXBO4XEIFXGKZE7QZW4GQOQFSXKEFJYXKHPOJG4DHSWN7L",
+    "clerkOffice1": "GAUEKDSSQRJNZM2YVEYS4ZZCWKOKJHB4BDHMXBHK3JIRWJZK46QGO5EQ",
+    "clerkOffice2": "GCU3XYUKFSLDRQTW7ICSSNDBN7TUQNJGD4Q3CJJVJU4OLB2WP6ZJRGCH",
+    "payerA": "GDEQX6XFFQJJYIFESWWQJASXJWPGWIAKPCVX6JJEZATUYPOL4R7RBNSM",
+    "familyA": "GCEWKHXILCEAG52R2V555OXHWMKTE3CWY632WL7YRUSRGQ54YNPIXGFJ",
+    "payerB": "GA5ZK44PQG757ZUEEYTKDUNHQB62KCJQ2ORPTZYQCQGKWTTFC6VQM3RJ",
+    "payerC": "GCNUUZXCDLMQV7JAG4TQ5RD4X5PEONH37SYFCOYMBTPIX6RM34S7G37I",
+    "victimA": "GBCDAIPNVVYFN7UFHBZ7MXS7NVWEFAFHGJJLR3SCJJEEKBG2SQHHF6RQ",
+    "victimB": "GDVKIJM25PHOKBVXMZOGGNQP75I5743ZM6SZBJTG7Q6XZTKRBBLVK3K4",
+    "victimC": "GB2QKRF573E64QHUAVCJBWAOM6M7ZNBDHJQDO4TEFGOQSUERBBCWJDYF",
+    "court": "GCJ4RWD4NXOBS54JPJRZUNYHCU5GVLSSJF5ONRCXJFMFVITLKBCSFE2W"
+  },
+  "demoCases": {
+    "paidInFull": 1,
+    "open": 2,
+    "waived": 3
+  },
+  "demoDockets": {
+    "A": "EXAMPLE-CO-CR-2024-0117",
+    "B": "EXAMPLE-CO-CR-2025-0342",
+    "C": "EXAMPLE-MUNI-2023-0089"
+  },
+  "demoSalt": "restitution-receipts-public-demo-salt",
+  "receiptTx": {
+    "1": "2dc07bf7d17ba326fd248e3bf12148d284710905b5f392de64eeb27f1bd94bb8",
+    "2": "43eaca321ba543020eb6e8969fdb53293d5e92677f77d2daa46dbdb8c15f1b2a",
+    "3": "06e2586a55a931481465fb90b9c7756500979052cdd2ae4e8aa6795c02538af6",
+    "4": "cbfec3ab5ab044fcc6393b7842d314d3d5d56649aa521c7ed972c03a9a18b5d6",
+    "5": "7179a104c7207d40f9f6929632f3f747ff799b06aa49c21b8793a4d2f6943a68",
+    "6": "79f692a8f456be66531252558f5938f3a81f91cdad6eca3f1ab9f562e43d9ae3"
+  },
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "96319d10a7433df0d854112d5a85d9bad258845628912f4c401790dba516b34b",
+      "url": "https://stellar.expert/explorer/testnet/tx/96319d10a7433df0d854112d5a85d9bad258845628912f4c401790dba516b34b",
+      "ledger": 6540968
+    },
+    {
+      "label": "deploy contract (admin, native XLM token)",
+      "hash": "27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782",
+      "url": "https://stellar.expert/explorer/testnet/tx/27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782",
+      "ledger": 6540969
+    },
+    {
+      "label": "admin registers clerk office 1",
+      "hash": "9c0d8aca42fa34f7b855735f80329b3dde2422b6d0b7344a18a7f4de48fc76c7",
+      "url": "https://stellar.expert/explorer/testnet/tx/9c0d8aca42fa34f7b855735f80329b3dde2422b6d0b7344a18a7f4de48fc76c7",
+      "ledger": 6540970
+    },
+    {
+      "label": "admin registers clerk office 2",
+      "hash": "4ca21854ec396e108c90996498af8eee074b5d1f476aeca23f49f1f34a1a60a2",
+      "url": "https://stellar.expert/explorer/testnet/tx/4ca21854ec396e108c90996498af8eee074b5d1f476aeca23f49f1f34a1a60a2",
+      "ledger": 6540971
+    },
+    {
+      "label": "A: clerk opens case, 120 XLM owed, 70% to victim",
+      "hash": "bf61d8503edc62208aec38a7020f4427fb02b4e695bf632635be904c4de7a281",
+      "url": "https://stellar.expert/explorer/testnet/tx/bf61d8503edc62208aec38a7020f4427fb02b4e695bf632635be904c4de7a281",
+      "ledger": 6540972
+    },
+    {
+      "label": "A: payer pays 40 XLM",
+      "hash": "2dc07bf7d17ba326fd248e3bf12148d284710905b5f392de64eeb27f1bd94bb8",
+      "url": "https://stellar.expert/explorer/testnet/tx/2dc07bf7d17ba326fd248e3bf12148d284710905b5f392de64eeb27f1bd94bb8",
+      "ledger": 6540973
+    },
+    {
+      "label": "A: family member pays 50 XLM for the payer",
+      "hash": "43eaca321ba543020eb6e8969fdb53293d5e92677f77d2daa46dbdb8c15f1b2a",
+      "url": "https://stellar.expert/explorer/testnet/tx/43eaca321ba543020eb6e8969fdb53293d5e92677f77d2daa46dbdb8c15f1b2a",
+      "ledger": 6540974
+    },
+    {
+      "label": "A: payer pays final 30 XLM, case PaidInFull",
+      "hash": "06e2586a55a931481465fb90b9c7756500979052cdd2ae4e8aa6795c02538af6",
+      "url": "https://stellar.expert/explorer/testnet/tx/06e2586a55a931481465fb90b9c7756500979052cdd2ae4e8aa6795c02538af6",
+      "ledger": 6540975
+    },
+    {
+      "label": "B: clerk opens case, 300 XLM owed, 50% to victim, due date set",
+      "hash": "a08ba1d8dc1a5ac3bcee10e0598a1bd5cd4ec4dd0313bab9c44afe0a2f28a967",
+      "url": "https://stellar.expert/explorer/testnet/tx/a08ba1d8dc1a5ac3bcee10e0598a1bd5cd4ec4dd0313bab9c44afe0a2f28a967",
+      "ledger": 6540976
+    },
+    {
+      "label": "B: payer pays 25 XLM",
+      "hash": "cbfec3ab5ab044fcc6393b7842d314d3d5d56649aa521c7ed972c03a9a18b5d6",
+      "url": "https://stellar.expert/explorer/testnet/tx/cbfec3ab5ab044fcc6393b7842d314d3d5d56649aa521c7ed972c03a9a18b5d6",
+      "ledger": 6540977
+    },
+    {
+      "label": "B: payer pays 25 XLM",
+      "hash": "7179a104c7207d40f9f6929632f3f747ff799b06aa49c21b8793a4d2f6943a68",
+      "url": "https://stellar.expert/explorer/testnet/tx/7179a104c7207d40f9f6929632f3f747ff799b06aa49c21b8793a4d2f6943a68",
+      "ledger": 6540978
+    },
+    {
+      "label": "B: clerk amends total to 280 XLM with reason hash",
+      "hash": "f3bda360d3d7f05249bc9b08cd7092172d65650872b9956199a468c85735dca1",
+      "url": "https://stellar.expert/explorer/testnet/tx/f3bda360d3d7f05249bc9b08cd7092172d65650872b9956199a468c85735dca1",
+      "ledger": 6540979
+    },
+    {
+      "label": "C: clerk 2 opens case, 200 XLM owed, 80% to victim",
+      "hash": "d582fd59dd007f76d7df40187a299f2096b84f9e388dfc3c3e639748ecd19dcd",
+      "url": "https://stellar.expert/explorer/testnet/tx/d582fd59dd007f76d7df40187a299f2096b84f9e388dfc3c3e639748ecd19dcd",
+      "ledger": 6540980
+    },
+    {
+      "label": "C: payer pays 20 XLM",
+      "hash": "79f692a8f456be66531252558f5938f3a81f91cdad6eca3f1ab9f562e43d9ae3",
+      "url": "https://stellar.expert/explorer/testnet/tx/79f692a8f456be66531252558f5938f3a81f91cdad6eca3f1ab9f562e43d9ae3",
+      "ledger": 6540981
+    },
+    {
+      "label": "C: clerk 2 waives the remaining 180 XLM",
+      "hash": "b6183f96c2c390441dea8347065c0ebcd2b90dfb0dc84e646b2181171262e46b",
+      "url": "https://stellar.expert/explorer/testnet/tx/b6183f96c2c390441dea8347065c0ebcd2b90dfb0dc84e646b2181171262e46b",
+      "ledger": 6540982
+    },
+    {
+      "label": "admin deactivates clerk office 2",
+      "hash": "de42264245ed0ed4d835d3fd27fd30ca32972c9b90a8e6ccc00857b165398ec9",
+      "url": "https://stellar.expert/explorer/testnet/tx/de42264245ed0ed4d835d3fd27fd30ca32972c9b90a8e6ccc00857b165398ec9",
+      "ledger": 6540983
+    }
+  ]
+}
