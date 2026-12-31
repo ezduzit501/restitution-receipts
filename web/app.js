@@ -7,8 +7,8 @@ const RPC_URL = "https://soroban-testnet.stellar.org";
 const NETWORK_PASSPHRASE = "Test SDF Network ; September 2015";
 const EXPLORER = "https://stellar.expert/explorer/testnet";
 const SDK_SOURCES = [
-  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm",
-  "https://esm.sh/@stellar/stellar-sdk@15",
+  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/+esm",
+  "https://esm.sh/@stellar/stellar-sdk@16.4.1",
 ];
 
 // The earlier v1 proof in proofs/v1-2026-12-29.json. Made by the earlier v1

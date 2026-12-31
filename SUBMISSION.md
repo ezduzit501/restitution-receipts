@@ -31,7 +31,7 @@ SealReady (https://sealready.online) helps people check record-sealing eligibili
 
 ## Stellar tech used
 
-Soroban smart contract in Rust (soroban-sdk 30.1.0) with a constructor, SEP-41 token transfers through the native XLM Stellar Asset Contract, `require_auth` on every state change, typed `#[contractevent]` events and `#[contracterror]` errors, persistent storage with TTL extension, and Stellar RPC through `@stellar/stellar-sdk` 15 for reads and the deploy script.
+Soroban smart contract in Rust (soroban-sdk 30.1.0) with a constructor, SEP-41 token transfers through the native XLM Stellar Asset Contract, `require_auth` on every state change, typed `#[contractevent]` events and `#[contracterror]` errors, persistent storage with TTL extension, and Stellar RPC through `@stellar/stellar-sdk` 16.4 for reads and the deploy script.
 
 ## What judges can run
 

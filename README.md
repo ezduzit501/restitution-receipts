@@ -82,7 +82,7 @@ Storage: admin, token and counters in instance storage. Clerks, cases, receipts,
 - **Soroban authorization** (`require_auth`) for every state change: admin, clerk, or the paying account.
 - **`#[contractevent]`** typed events for every state change, and **`#[contracterror]`** typed errors.
 - **Persistent and instance storage** with TTL extension.
-- **Stellar RPC** (`simulateTransaction` for reads, `prepareTransaction` and `sendTransaction` in the deploy script) from `@stellar/stellar-sdk` 15.
+- **Stellar RPC** (`simulateTransaction` for reads, `prepareTransaction` and `sendTransaction` in the deploy script) from `@stellar/stellar-sdk` 16.4.
 
 ## How to run
 
