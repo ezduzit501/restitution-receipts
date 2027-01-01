@@ -10,9 +10,9 @@ Not an official court site. Not legal advice. All demo data is fictional. Testne
 
 ## Judge quickstart (3 minutes)
 
-1. **Read the honest status first:** the `restitution-ledger` contract in this repo is **pending deploy** to testnet. No contract ID or transaction hash is claimed for it yet. The labeled v1 proof under "Testnet proof" below was made by the earlier v1 escrow code, not by this contract.
+1. **On-chain proof:** `restitution-ledger` is deployed on testnet as `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4`. See "Testnet proof" below. The labeled v1 proof there was made by the earlier v1 escrow code, not by this contract.
 2. **Tests, no keys:** `cargo test` runs 29 contract tests, including a run against the committed wasm. `npm test` runs 12 tests for the simulation logic the web page uses.
-3. **Dashboard:** `npm start`, then open http://localhost:4173. Until a deploy runs, the page shows the fictional story in labeled simulation mode and moves no money.
+3. **Dashboard:** `npm start`, then open http://localhost:4173. The page reads the deployed contract from `web/deployment.json` (read only, nothing signed). Without a network it falls back to labeled simulation mode.
 4. **Deploy your own copy:** `npm ci --prefix scripts && node scripts/deploy-and-seed.mjs`, or use this repo's **Actions** tab, **Deploy to testnet**, **Run workflow**. The script writes the contract ID and every transaction hash to `deployments/testnet.json`.
 5. **Proof today:** committed release wasm with SHA-256 in "Building the wasm" below, plus the labeled v1 testnet proof. Do not judge the v1 contract as this contract.
 
@@ -131,9 +131,12 @@ The committed `artifacts/restitution_ledger.wasm` (30,460 bytes, SHA-256 `3b8c67
 
 ## Testnet proof
 
-**restitution-ledger (this contract): pending deploy.** The testnet RPC and friendbot were not reachable from the build environment, so no new contract ID or transaction is claimed. Once `node scripts/deploy-and-seed.mjs` runs, the contract ID and every transaction hash are in [`deployments/testnet.json`](deployments/testnet.json).
+**`restitution-ledger` is deployed on Stellar testnet** (December 31, 2026, protocol 30, by this repo's Deploy to testnet GitHub Action).
 
-Contract ID: pending deploy
+- Contract ID: `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4` ([stellar.expert](https://stellar.expert/explorer/testnet/contract/CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4))
+- Deploy transaction: `27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782` ([stellar.expert](https://stellar.expert/explorer/testnet/tx/27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782))
+- Wasm SHA-256 on chain: `3b8c67e82c391e1737eb5d7a744bcc30f0948b0ec2ab9ee074af2bf3d51c0d51`, the same as `artifacts/SHA256SUMS`.
+- All 16 transactions (upload, deploy and demo seeding), each labeled with its explorer link: [`deployments/testnet.json`](deployments/testnet.json).
 
 **Earlier v1 proof (not this contract).** On 2026-12-29 the earlier version of this repo, a generic 48-line deposit and release escrow, was deployed to testnet. That proof was made by the earlier v1 code, not by `restitution-ledger`. It is kept, labeled, in [`proofs/v1-2026-12-29.json`](proofs/v1-2026-12-29.json). The v1 source is in git history at commit `108bec2`, path `contracts/restitution-receipts/src/lib.rs`.
 
@@ -153,10 +156,9 @@ What is real:
 - The v1 testnet proof above, made by the earlier v1 code.
 
 What is simulated:
-- Until a deploy runs, the web page shows the fictional story through `web/sim.js`, labeled as simulation on the page. It moves no money.
+- Every case, docket and person in the seeded demo is fictional. If the network can't be reached, the web page falls back to `web/sim.js`, labeled as simulation. It moves no money.
 
 What is unfinished or out of scope:
-- No testnet deployment of `restitution-ledger` yet (pending deploy).
 - No wallet in the page. It is read only on purpose. Payments are made with any Stellar wallet or the CLI.
 - Not used by any court, clerk office or agency. No mainnet. No real money.
 - The contract records payments in one token. Real court payments are in dollars, so a production version would use a regulated USD stablecoin on Stellar and an anchor for cash in and out. That integration is not built.

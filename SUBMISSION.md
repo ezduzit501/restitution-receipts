@@ -46,15 +46,13 @@ No environment variables are needed.
 
 ## Testnet proof
 
-restitution-ledger contract ID: pending deploy
-
-The new contract has not been deployed yet, so no contract ID or transaction hash is claimed for it. The deploy script writes every hash to `deployments/testnet.json` when it runs.
+`restitution-ledger` contract ID: `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4` (https://stellar.expert/explorer/testnet/contract/CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4). Deploy transaction: `27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782`. All 16 transactions are in `deployments/testnet.json`.
 
 Earlier v1 proof (made by the earlier v1 code, a generic deposit and release escrow, not this contract): contract CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS, listed with its transactions in `proofs/v1-2026-12-29.json`.
 
 ## Honest scope
 
-Real: the contract, 29 unit tests, the committed release wasm and its hash, the deploy script, the web dashboard, and the v1 testnet proof. Simulated: until a deploy runs, the page shows a fictional story through a JavaScript mirror of the contract rules, labeled as simulation. Unfinished: testnet deployment of the new contract, a USD stablecoin and anchor integration for real court payments, and any court partner. The page is read only and connects no wallet. Not an official court site. Not legal advice. All demo data is fictional.
+Real: the contract, 29 unit tests, the committed release wasm and its hash, the deploy script, the web dashboard, the testnet deployment of restitution-ledger, and the v1 testnet proof. Simulated: every case and person in the seeded demo is fictional; without a network the page falls back to a JavaScript mirror of the contract rules, labeled as simulation. Unfinished: a USD stablecoin and anchor integration for real court payments, and any court partner. The page is read only and connects no wallet. Not an official court site. Not legal advice. All demo data is fictional.
 
 ## Builder
 

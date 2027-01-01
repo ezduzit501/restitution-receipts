@@ -30,7 +30,7 @@ Environment variables: none required. Never add secrets, seed phrases or private
 
 ## Proof status
 
-- `restitution-ledger` contract: pending deploy. No contract ID or transaction is claimed for it yet.
+- `restitution-ledger` contract ID: `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4` (https://stellar.expert/explorer/testnet/contract/CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4). Deploy transaction: `27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782`. All 16 transactions are in `deployments/testnet.json`.
 - Earlier v1 proof, made by the earlier v1 code (a generic escrow): `proofs/v1-2026-12-29.json`, contract `CBVOOKWLK4OYJCR2ZZ6WWDACNDDXMEFURSASISS2QVJKVYIOCG5LEEZS`.
 
 ## Limits
