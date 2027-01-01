@@ -14,7 +14,7 @@ Not an official court site. Not legal advice. All demo data is fictional. Testne
 2. **Tests, no keys:** `cargo test` runs 29 contract tests, including a run against the committed wasm. `npm test` runs 12 tests for the simulation logic the web page uses.
 3. **Dashboard:** `npm start`, then open http://localhost:4173. The page reads the deployed contract from `web/deployment.json` (read only, nothing signed). Without a network it falls back to labeled simulation mode.
 4. **Deploy your own copy:** `npm ci --prefix scripts && node scripts/deploy-and-seed.mjs`, or use this repo's **Actions** tab, **Deploy to testnet**, **Run workflow**. The script writes the contract ID and every transaction hash to `deployments/testnet.json`.
-5. **Proof today:** committed release wasm with SHA-256 in "Building the wasm" below, plus the labeled v1 testnet proof. Do not judge the v1 contract as this contract.
+5. **Proof today:** current contract `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4` deployed Dec 31, 2026, deploy tx `27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782`. Demo video: https://youtu.be/GNyMdyHVzYQ
 
 ## Who it is for
 
@@ -152,7 +152,7 @@ The committed `artifacts/restitution_ledger.wasm` (30,460 bytes, SHA-256 `3b8c67
 
 What is real:
 - The `restitution-ledger` contract, its 29 unit tests (auth, every error, rounding, paging, a full story, and a run against the committed wasm), and the committed release wasm with its SHA-256.
-- The deploy and seed script, which is syntax checked and installs cleanly with `npm ci`, but has not been run against testnet yet.
+- The deploy and seed script was run against testnet: contract `CBKL6KJZOJ26QTTSD34UXDVTSI5RWKRXCJTBL6DCDF75ZII7BTV2PGO4` deployed Dec 31, 2026, deploy tx `27c0534e48cb659ee2e538bc6d23f54f5b1912141f3ead0ec88f737fbaa46782`.
 - The v1 testnet proof above, made by the earlier v1 code.
 
 What is simulated:
